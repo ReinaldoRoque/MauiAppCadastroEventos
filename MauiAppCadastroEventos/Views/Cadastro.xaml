@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCadastroEventos.Views.Cadastro"
+             Title="Cadastro de Eventos"
+             NavigationPage.HasNavigationBar="False" 
+             BackgroundColor="Grey">
+
+    <ScrollView>
+            <VerticalStackLayout VerticalOptions="CenterAndExpand"
+                             Padding="10"
+                             Spacing="10">
+            <Label 
+               Text=" Cadastro de Eventos "
+                  FontFamily="Pirata"
+                   FontSize="60"
+                   TextColor="black"
+                   HorizontalTextAlignment="Center"
+                >
+            </Label>
+
+            <VerticalStackLayout Padding="10" BackgroundColor="Black">
+
+                <Label 
+                    Text="Nome do Evento: "
+                    HorizontalTextAlignment="Justify"
+                    FontSize="20"/>
+                <Entry Placeholder="Digite o nome do Evento"
+                        x:Name="nome_evento"
+                        Margin="0,0,0,10"/>
+
+                <VerticalStackLayout Margin="0,20,0,0"
+                                        Spacing="15">
+                    <Label Text="Período do Evento"
+                                FontSize="25" />
+
+                    <HorizontalStackLayout HorizontalOptions="Start">
+                        <Label Text="Data de Início:" Margin="10,0,0,0"/>
+                        <DatePicker x:Name="dt_inicio"
+                                DateSelected="dt_inicio_DateSelected"
+                                Format="dd/MM/yyyy"
+                                Margin="20,0,0,0"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout HorizontalOptions="Start">
+                        <Label Text="Data de Término:"/>
+                        <DatePicker x:Name="dt_termino"
+                                Format="dd/MM/yyyy"
+                                        Margin="10,0,0,0"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+
+                <Grid RowDefinitions="auto, auto"
+                    ColumnDefinitions="*,*"
+                    Margin="0,20,0,10">
+                    <Label 
+                Text="Nùmero de Participantes: "
+                    HorizontalTextAlignment="Start"
+                    Grid.Row="0" Grid.Column="0"
+                        />
+                    <Label Grid.Row="0" Grid.Column="1"
+                    Text="{Binding Value}"
+                    BindingContext="{Reference num_participante}"
+                    HorizontalTextAlignment="Start"/>
+                    <Stepper Grid.Row="0" Grid.Column="2"
+                    x:Name="num_participante"
+                    Minimum="0"
+                    Maximum="200"
+                    Increment="1"
+                    Margin="20,0,0,0"/>
+                </Grid>
+
+                <Label Text="Local do Evento: "
+                       HorizontalTextAlignment="Justify"
+                       FontSize="20"
+                       Margin="0,20,0,0"/>
+                <Entry Placeholder="Digite o local do Evento"
+                       x:Name="local_evento"
+                       Margin="0,0,0,20"/>
+
+                <Label Text="Custo por Participante: "
+                       HorizontalTextAlignment="Justify"
+                       FontSize="20"
+                       Margin="0,20,0,0"/>
+                <Entry Placeholder="Digite o valor unitário para cada participante do evento"
+                       x:Name="custo_participante_evento"
+                       Margin="0,0,0,20"/>
+            </VerticalStackLayout>
+        
+            <Button Text="Avançar" 
+            BackgroundColor="Black"
+            TextColor="White"
+            Clicked="Button_Clicked"
+            FontAttributes="Bold"/>
+        
+        </VerticalStackLayout>
+    </ScrollView>
+
+
+</ContentPage>
