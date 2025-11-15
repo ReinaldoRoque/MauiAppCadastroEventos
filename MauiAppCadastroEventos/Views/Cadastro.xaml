@@ -7,7 +7,7 @@
              BackgroundColor="Grey">
 
     <ScrollView>
-            <VerticalStackLayout VerticalOptions="CenterAndExpand"
+        <VerticalStackLayout VerticalOptions="CenterAndExpand"
                              Padding="10"
                              Spacing="10">
             <Label 
@@ -26,6 +26,7 @@
                     HorizontalTextAlignment="Justify"
                     FontSize="20"/>
                 <Entry Placeholder="Digite o nome do Evento"
+                       
                         x:Name="nome_evento"
                         Margin="0,0,0,10"/>
 
@@ -76,6 +77,7 @@
                        FontSize="20"
                        Margin="0,20,0,0"/>
                 <Entry Placeholder="Digite o local do Evento"
+                       BindingContext="{Reference local_evento}"
                        x:Name="local_evento"
                        Margin="0,0,0,20"/>
 
@@ -84,18 +86,18 @@
                        FontSize="20"
                        Margin="0,20,0,0"/>
                 <Entry Placeholder="Digite o valor unitário para cada participante do evento"
+                       Text="{Binding Value}"
+                       BindingContext="{Reference custo_participante_evento}"
                        x:Name="custo_participante_evento"
                        Margin="0,0,0,20"/>
             </VerticalStackLayout>
-        
+
             <Button Text="Avançar" 
             BackgroundColor="Black"
             TextColor="White"
             Clicked="Button_Clicked"
             FontAttributes="Bold"/>
-        
+
         </VerticalStackLayout>
     </ScrollView>
-
-
 </ContentPage>

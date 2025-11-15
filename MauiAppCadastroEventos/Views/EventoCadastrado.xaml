@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCadastroEventos.Views.EventoCadastrado"
+             Title="Evento Cadastrado"
+             NavigationPage.HasNavigationBar="False" 
+             BackgroundColor="Grey">
+    <ScrollView>
+        <VerticalStackLayout VerticalOptions="CenterAndExpand"
+                         Padding="10"
+                         Spacing="10">
+            <Label 
+           Text="{Binding NomeEvento}"
+              FontFamily="Pirata"
+               FontSize="60"
+               TextColor="black"
+               HorizontalTextAlignment="Center"
+            >
+            </Label>
+
+            <VerticalStackLayout Padding="10" BackgroundColor="Black">
+
+                <VerticalStackLayout Margin="0,20,0,0"
+                                     Spacing="15">
+                    <Label Text="Informações do Evento"
+                           FontSize="30" />
+
+                    <Grid ColumnDefinitions="*, *, *,* "
+                          RowDefinitions="Auto, Auto">
+                        <Label  Grid.Row="0" Grid.Column="0" Text="Início :" />
+                        <Label  Grid.Row="0" Grid.Column="1" Text="Término :" />
+                        <Label  Grid.Row="0" Grid.Column="2" Text="Dias :" />
+                        <Label  Grid.Row="0" Grid.Column="3" Text="Participantes :" />
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding DataInicio, StringFormat= '{}{0:dd/MM/yyyy}'}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding DataTermino, StringFormat= '{}{0:dd/MM/yyyy}'}" />
+                        <Label Grid.Row="1" Grid.Column="2" Text="{Binding Dias}" />
+                        <Label Grid.Row="1" Grid.Column="3" Text="{Binding QtdParticipantes}" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="10"
+                         BackgroundColor="Gray"
+                         HorizontalOptions="Fill"
+                         Margin="-20,30,-20,0"/>
+                
+                <HorizontalStackLayout HorizontalOptions="CenterAndExpand" 
+                                       Margin="0,10,0,0">
+
+                    <Label Text="Local do Evento"
+                          FontSize="30"
+                          Margin="0,0,0,10"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                    <Label Text="{Binding LocalEvento}"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="CharacterWrap"
+                           MaxLines="5"
+                           WidthRequest="300"
+                           FontSize="20"
+                           Margin="0,0,0,0"/>
+                </HorizontalStackLayout>
+
+                <BoxView HeightRequest="10"
+                         BackgroundColor="Gray"
+                         HorizontalOptions="Fill"
+                         Margin="-20,30,-20,0"/>
+                
+                <VerticalStackLayout Margin="0,10,0,0"
+                                     Spacing="15">
+
+                    <Label Text="Custos do Evento"
+                           FontSize="30"/>
+
+                    <Grid ColumnDefinitions="*, *"
+                          RowDefinitions="Auto, Auto">
+
+                        <Label Grid.Row="0" Grid.Column="0" 
+                        Text="Custo por Participante : "/>
+                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding CustoParticipante,StringFormat='R$ {0:N2}'}"/>
+                        
+                        <Label Grid.Row="0" Grid.Column="1"
+                        Text="VALOR TOTAL :"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding ValorTotal,StringFormat='R$ {0:N2}'}"/>
+                    </Grid>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+            <Button Text="Voltar" 
+        BackgroundColor="Black"
+        TextColor="White"
+        Clicked="Button_Clicked"
+        FontAttributes="Bold"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
